@@ -95,6 +95,7 @@ References:
   3. Markus Rosellen's "A Course in Vertex Algebra" [arXiv:math/0607270](http://arxiv.org/abs/math/0607270)
   4. R. W. Gebert's "Introduction to Vertex Algebras, Borcherds Algebras, and the Monster Lie Algebra" [arXiv:hep-th/9308151](http://arxiv.org/abs/hep-th/9308151) (55 pages)
   5. J. Fuchs' "Lectures on conformal field theory and Kac-Moody algebras" [arXiv:hep-th/9702194](http://arxiv.org/abs/hep-th/9702194) (59 pages)
+
 ## Generalised Kac-Moody algebras ##
 This is a straightforward generalization of Kac-Moody Algebras.
 
