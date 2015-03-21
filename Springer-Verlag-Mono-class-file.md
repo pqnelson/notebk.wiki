@@ -99,3 +99,5 @@ Good to know. The exact code comes from lines 232--239 of `svmono.cls`:
 ```
 
 The next set of lines sets `\parindent` to be equal to 12pt (lines 241--243), it also sets `\parskip` to be `\z@ \@plus \p@` (line 244) and modifies `\hfuzz` and `\arraycolsep`. French spacing is apparently used.
+
+(So, a Springer-Verlag's "text area" -- text width time text height -- is 1253.375 square-picas, or 22347 square-mm = 223.47 square-cm = 34.6 square-inches. One of my pages is 1762.2 square-pica, or 31 580.582 square-mm = 315.80582 square-cm = 48.95 square-inches. So, say, 33845 pages in a Springer monograph would correspond to about 1171037 square-inches = 8132.2 square feet of text, which then corresponds to 23,923.12 pages in my macros.)
