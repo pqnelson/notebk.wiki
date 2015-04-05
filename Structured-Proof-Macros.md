@@ -1,8 +1,12 @@
-So, Leslie Lamport has been pushing this "structured proof" idea for a while now. But his macros are utterly inadequate, to say the least.
+So, Leslie Lamport has been pushing this "structured proof" idea for a while now. But his macros are utterly inadequate, to say the least. They're not compatible with the `amsthm` package, every step must be labelled, and there's no way to "turn off" structured proofs while keeping the good, old-fashioned "sketches".
 
-(I'd prefer a proof's `\step` to be more like a list's `\item`!)
+(And I'd prefer a proof's `\step` to be more like a list's `\item`!)
+
+I use structured proofs, increasingly in my own notes, for the sake of double checking my logic. (If I can write a structured proof, I am far more confident in the proof being correct than if I wrote some hand-wavy sketch.) But they're utterly unreadable on paper...they're designed for *machines* to read and interpret.
 
 Here's a quick-and-dirty way to get most of the functionality needed. Things left to be done are suffices lists, and probably more I'm forgetting about at the moment...
+
+If you use this, you can "turn off" the structured proofs (i.e., turn it into a comment environment) by passing the `hide` option.
 
 ```latex
 %% This is an attempt at making Leslie Lamport's structured proof macros
