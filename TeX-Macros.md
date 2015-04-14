@@ -1,43 +1,41 @@
-
-
-# Introduction #
+# Introduction
 
 There's a large number of macros that are useful for specific things, and I'd like to collect them all here for future reference.
 
-# To Do #
+# To Do
 
 There are a variety of macros that I have in my mind that needs to be articulated, they basically amount to the following grocery list. The actual code is in the next section.
 
-## Local and Global Coordinates ##
+## Local and Global Coordinates
 
 This problem came up while working on symplectic geometry in Hamiltonian mechanics:
 
 It would be nice to have some sort of code that would allow me to set up some way of doing calculations locally and globally...right next to each other. I'm still trying to envision what this _should_ look like.
 
-## Tracks ##
+## Tracks
 
 Another thing that would be nice is to have "tracks" _à la_ Misner, Thorne, and Wheeler. I am going to (one day) assemble all my notes together into one cohesive whole, who knows maybe it'll even be published as a book.
 
-## Book ##
+## Book
 
 We have `\part`, `\chapter`, then sections...but it would be nice if we could add a `\book` that's weight -2. This should be trivial, but I don't have the time to do it at this very moment (it won't be necessary **until** I'm making this into a cohesive whole).
 
 I am tempted to deprecate this, and use Springer's `svmono` documentclass.
 
-## Boxes ##
+## Boxes
 
 This doesn't seem too hard, the `framed.sty` package has done most of the work for me. But it would be nice to make the box slightly larger, again _à la_ Misner, Thorne, and Wheeler; and have the boxes be environments which are numbered.
 
 Here is the first attempt using the `framed.sty` package:
 
-```
+```latex
 \newcounter{boxed}[section]
 \newenvironment{Boxed}[1]{\refstepcounter{boxed}\MakeFramed {\advance\hsize 2pc\FrameRestore}\noindent{\subsectionfont Box \theboxed. #1}\vskip .125\baselineskip}{\endMakeFramed}
 ```
 
 Example usage:
 
-```
+```latex
 \begin{Boxed}{Soliloqui}
 Blah blah blah blah blah. Blah blah blah blah blah. Blah blah blah blah blah. 
 Blah blah blah blah blah. Blah blah blah blah blah. Blah blah blah blah blah. 
@@ -49,13 +47,13 @@ Blah blah blah blah blah. Blah blah blah blah blah. Blah blah blah blah blah.
 
 The disadvantage, which is glaringly obvious, is that it is necessary to have an argument for the `Boxed` environment. It'd be better if this could be modified to have it be an optional argument...but it works well in a `book` or `svmono` document class.
 
-# Code #
+# Code
 
-## Fix the Skip and Break Amounts ##
+## Fix the Skip and Break Amounts
 
 I have noticed for some reason the `\medbreak` (etc.) commands give odd spacing. To fix this I just redefined things using the plain.tex macros:
 
-```
+```latex
 \makeatletter
 
 \setlength\parindent{20pt}
@@ -79,12 +77,13 @@ I have noticed for some reason the `\medbreak` (etc.) commands give odd spacing.
 
 If you don't make this change, you may end up with problems when doing e.g. the suggested exercises using the macros below.
 
-## Text dimensions ##
+## Text dimensions
 
 Text dimensions are interesting to change.
 
 I would **highly recommend** using AMSTeX's `amsppt` (AMS Preprint) style, which would make
-```
+
+```latex
 \usepackage[top=6pc,%
   textheight=8.9in,% or 53.4pc, compared to svmono's 45pc or amsart's 50.5pc
   textwidth=30pc,%
@@ -92,23 +91,29 @@ I would **highly recommend** using AMSTeX's `amsppt` (AMS Preprint) style, which
   marginparwidth=10pc,%
   marginparsep=1.5pc]{geometry}
 ```
+
 This is the best choice for notes/preprints, it allows the reader to write in the spacious-but-not-quite-absurd 2-inch margin.
 
 Other examples, `amsart` has the dimensions
-```
+
+```latex
 \textheight=50.5pc \topskip=10pt
 \textwidth=30pc
 \columnsep=10pt \columnseprule=0pt
 \marginparwidth=90pt
 \marginparsep=11pt
 ```
+
 On the other hand, `svmono` (Springer's monograph class) has
-```
+
+```latex
 \setlength{\textwidth}{117mm} % or 27.75pc
 \setlength{\textheight}{191mm} % roughly 45.17pc
 ```
+
 Most of my notes use the `geometry` package:
-```
+
+```latex
 \usepackage[top=6pc,%
   textheight=8.9in,% or 53.4pc, compared to svmono's 45pc or amsart's 50.5pc
   textwidth=33pc,%
@@ -116,13 +121,14 @@ Most of my notes use the `geometry` package:
   marginparwidth=9pc,%
   marginparsep=1.5pc]{geometry}
 ```
+
 I think a good sized margin is useful for scribbling.
 
-## Dangerous Bend ##
+## Dangerous Bend
 
 This produces a simple dangerous bend environment. I prefer this to the alternatives out there, since this permits me to ramble on for paragraphs (as opposed to exactly 1 paragraph).
 
-```
+```latex
 % usepackage{manual} or use the following:
 \@ifundefined{dbend}{\font\manual=manfnt %
   \def\dbend{{\manual\char127}} % dangerous bend sign
@@ -141,11 +147,11 @@ This produces a simple dangerous bend environment. I prefer this to the alternat
   {\medbreak\par}
 ```
 
-## Links to ArXiv ##
+## Links to ArXiv
 
 When referring to an eprint from arXiv, the suggested syntax is something like `arXiv:gr-qc/xxxxxx` or (nowadays) `arXiv:xxx.yyy [gr-qc]`. One approach to do this is
 
-```
+```latex
 \def\arXiv{\@ifnextchar[{\@arXivWith}{\@arXivWithout}}
 \def\@arXivWith[#1]#2{\texttt{\href{http://arxiv.org/abs/#2}{arXiv:#2} [#1]}}
 \def\@arXivWithout#1{\texttt{\href{http://arxiv.org/abs/#1}{arXiv:#1}}}
@@ -154,11 +160,11 @@ When referring to an eprint from arXiv, the suggested syntax is something like `
 So to cite the modern way, one could write `\arXiv[gr-qc]{xxx.yyy`}
 which formats it correctly. The older way, `\arXiv{gr-qc/xxxxxx`} would also be formatted correctly. Plus, they are links to the article!
 
-## Quotes From Others ##
+## Quotes From Others
 
 Knuth has these wonderful quotes from other authors. I wanted to use his macros in an environment setting. So here's my modified version of his macros:
 
-```
+```latex
 \newenvironment{quotes}{\font\eightss=cmssq8
   \font\eightssi=cmssqi8
   \font\sixss=cmssq8 scaled 800
@@ -175,7 +181,8 @@ Knuth has these wonderful quotes from other authors. I wanted to use his macros 
 
 How are they used? Well, here's an example:
 
-```
+```latex
+% example
 %\vfill
 \begin{quotes}
 ...each problem solved was a rule 
@@ -200,11 +207,11 @@ Al this mene I be love.
 
 Uncomment the `\vfill` if you want the quotes to be at the bottom of the page.
 
-## Algorithms ##
+## Algorithms
 
 I always loved how Knuth wrote Algorithms --- to me they read as mathematical proofs. At any rate, I wanted to use the same macros. Somehow I found `taocpmac.tex` online somewhere, which are Knuth's macros for TAOCP. The LaTeX version of the relevant macros are thus:
 
-```
+```latex
 % These macros are borrowed from TAOCPMAC.tex
 \newcommand{\slug}{\hbox{\kern1.5pt\vrule width2.5pt height6pt depth1.5pt\kern1.5pt}}
 \def\xskip{\hskip 7pt plus 3pt minus 4pt}
@@ -230,7 +237,8 @@ I always loved how Knuth wrote Algorithms --- to me they read as mathematical pr
 The `\slug` places the Tombstone to indicate the algorithm is finished. I also use it for the QED symbol.
 
 I have not tried this, but it seems to me that a preferable way to deal with things is to do something that incorporates an automatic counter. That is to say, have something like
-```
+
+```latex
 \newcounter{algorithm}
 \def\algorithm#1(#2). {% 
   \gdef\algprefix{#1}
@@ -242,19 +250,22 @@ I have not tried this, but it seems to me that a preferable way to deal with thi
   \alg#1(#2).
   }
 ```
+
 This way, in theory (**I HAVE NOT TESTED THIS CODE!**) one could simply write
-```
+
+```latex
 \algorithm X (Multiplication). We do multiplication the old fashioned way.
 \step [{\it Do stuff\/}] Blah blah blah.
 \step [{\it Clean up\/}] Terminate the algorithm.\quad\slug
 ```
+
 It would also be nice if we could turn it into an environment somehow...
 
-## Lecture Notes ##
+## Lecture Notes
 
 I often type up lecture notes, so I have macros that replace the `\section{...}` macro.
 
-```
+```latex
 \makeatletter
 \def\lecture{\@ifnextchar[{\@lectureWith}{\@lectureWithout}}
 \def\@lectureWith[#1]{\medbreak\refstepcounter{section}
@@ -266,7 +277,8 @@ I often type up lecture notes, so I have macros that replace the `\section{...}`
 
 How does one use this? Well, it's like the `\section{...}` command, except instead one doesn't need to give a subject title. So here's some example usage:
 
-```
+```latex
+% example usage
 \lecture
 \input{tex/lecture01}
 \lecture
@@ -286,21 +298,21 @@ How does one use this? Well, it's like the `\section{...}` command, except inste
 ```
 That is from my notes on Differential geometry!
 
-#### Deprecated Version ####
+#### Deprecated Version
 Here is the deprecated version of the `\lecture` command, I don't think it works too well...
 
-```
+```latex
 \newcommand{\lecture}[1][]{\refstepcounter{section}\bigbreak\renewcommand{\leftmark}{Lecture \thesection}
 \noindent{\addcontentsline{toc}{section}{Lecture \thesection#1}\sectionfont Lecture \thesection#1}\medbreak}
 ```
 
 Instead of the section `\section{Foobar}` being typewritten as "3. Foobar", we have `\lecture{Foobar}` be typeset as "Lecture 3 Foobar". Of course, one is free to improve upon this as one likes...
 
-## Exercises ##
+## Exercises
 
 Sometimes it is useful to have exercises to make the reader learn the subject far better. I am admittedly fond of Knuth's approach trying to indicate the difficulty of the exercise, so I have tried to adopt it.
 
-```
+```latex
 \def\textindent#1{\indent \llap {#1\enspace }\ignorespaces}
 \newcounter{exercise}
 \def\exercise [#1]{\refstepcounter{exercise}\ifnum\value{exercise}>1 \smallbreak\fi
@@ -321,7 +333,7 @@ The suggested exercises have a triangle in the margins, to differentiate them fr
 
 One can alternatively change the first line of the `exercises` environment to make it a subsection:
 
-```
+```latex
 \newenvironment{exercises}{\subsection*{Exercises}%
         \vspace{-0.35pc}\parindent=0pt%
 	\setcounter{exercise}{0}}{}
@@ -331,7 +343,7 @@ Whichever one prefers. The next set of macros to consider is one which allows me
 
 How one would use this, for example, would be:
 
-```
+```latex
 \begin{exercises}
 \exercise [05] What is the meaning of life?
 % \answer{The answer is naturally 42.}
@@ -340,11 +352,11 @@ How one would use this, for example, would be:
 \end{exercises}
 ```
 
-### Without Predetermined Placement ###
+### Without Predetermined Placement
 
 From [TeX stackexchange](http://tex.stackexchange.com/questions/13635/exercises-in-lecture-notes-without-predetermined-placement), if one wanted to have exercises without predetermined placement, the general idea is to use the following:
 
-```
+```latex
 \documentclass{article}
 \usepackage{amsthm}
 
@@ -393,11 +405,11 @@ For example $\zeta(2) = \frac{\pi^2}{6}$.
 ```
 It would not be hard to modify this appropriately...
 
-## Answers ##
+## Answers
 
 The only way to make LaTeX write verbatim to a file was to use the `verbatim` package. And to make `answer` into an environment.
 
-```
+```latex
 \usepackage{verbatim}
 \newwrite\ans%
 \immediate\openout\ans=tex/answers % file for answers to exercises
@@ -435,11 +447,11 @@ The only way to make LaTeX write verbatim to a file was to use the `verbatim` pa
 
 One should probably rewrite the `exercises` environment to include writing to the `tex/answers.tex` file various extra information (e.g. which section the answers correspond to, etc.).
 
-## Changing Section Fonts ##
+## Changing Section Fonts
 
 I think that the section, subsection, etc., fonts are rather ugly. I decided to change this to make them somewhat prettier.
 
-```
+```latex
 %\font\sectionfont=cmssbx10 %at 12pt
 %\font\subsectionfont=cmssbx10
 \def\sectionfont{\large\sffamily\bfseries}
@@ -460,11 +472,11 @@ I think that the section, subsection, etc., fonts are rather ugly. I decided to 
 \makeatother
 ```
 
-## Chapter Macro ##
+## Chapter Macro
 
 I decided to also redefine the Chapter macro to make it better. Of course, that's when I am working within the `book.cls`. In other document classes (ahem `memoir.cls`), it causes errors.
 
-```
+```latex
 \font\chapterfont=cmssbx10 scaled\magstep3
 \font\twelvess=cmss12
 \makeatletter
@@ -500,11 +512,11 @@ I decided to also redefine the Chapter macro to make it better. Of course, that'
 
 This is, again, in the spirit of Knuth's TAOCP.
 
-## Theorems ##
+## Theorems
 
 I use the `amsthm` package, even though I am torn about it. It's not bad enough for me to write my own macros in frustration, at least not yet! So here are the macros I use to customize my theorems.
 
-```
+```latex
 \usepackage{amsthm}
 
 \theoremstyle{plain}
@@ -546,9 +558,10 @@ I use the `amsthm` package, even though I am torn about it. It's not bad enough 
 \newtheorem*{conclude}{Conclusion}
 ```
 
-### Amsmath Exercise Environment ###
+### Amsmath Exercise Environment
 With exercises, `amsmath` suggests an `xca` environment. I would do the following
-```
+
+```latex
 % if we don't have manfonts...
 % usepackage{manual} or use the following:
 \@ifundefined{mantriangleright}{\font\manual=manfnt %
@@ -559,10 +572,11 @@ With exercises, `amsmath` suggests an `xca` environment. I would do the followin
 ```
 This is based on Knuth's TeXbook exercise environment, which sticks a triangle into the margin.
 
-### Examples with QEF ###
+### Examples with QEF
+
 I've been studying other subjects (e.g., biology, chemistry, physics, etc.) where examples _are_ the main thing studied. Moreover, this typically takes the form, in LaTeX, as:
 
-```
+```latex
 \begin{ex} % example format
 Consider this problem\dots
 
@@ -578,7 +592,7 @@ Consider this problem\dots
 
 Consequently it is hard to tell when an example _ends_ unless one has a grocery list of examples. So, inspired by Euclid, we use a special QEF symbol:
 
-```
+```latex
 % if \qedsymbol is \square...
 \newcommand\qefsymbol{\ensuremath\blacksquare} 
 % perhaps \ensuremath\triangle if one prefers...
@@ -589,11 +603,11 @@ Consequently it is hard to tell when an example _ends_ unless one has a grocery 
 ```
 Landi's arXiv eprint "An Introduction to Noncommutative Spaces and their Geometry" ([arXiv:hep-th/9701078](http://arxiv.org/abs/hep-th/9701078)) uses `\triangle` to end examples.
 
-## Sketch of Proof ##
+## Sketch of Proof
 
 I like to sometimes provide a sketch of a proof instead of the full blown proof, as it's more instructive to give the idea instead of the mundane details (or if the proof is a good exercise, but the intuitive picture is needed at the moment). So I used `amsthm`'s proof environment as inspiration:
 
-```
+```latex
 \renewcommand{\qedsymbol}{\slug}
 
 \makeatletter
@@ -613,11 +627,11 @@ I like to sometimes provide a sketch of a proof instead of the full blown proof,
 
 Remember the `\slug` is the code borrowed from Knuth, it's just a particular version of the Halmos tombstone.
 
-## Bracket Macros ##
+## Bracket Macros
 
 I forgot where I found these macros, but I claim **no credit** for them. They were released into the public domain, so licensing really isn't an issue. Here are the lovely macros:
 
-```
+```latex
 \makeatletter
 \def\overbracket{\@ifnextchar [ {\@overbracket} {\@overbracket
 [\@bracketheight]}}
@@ -635,7 +649,6 @@ I forgot where I found these macros, but I claim **no credit** for them. They we
                   \leaders \vrule \@height #1 \@depth \z@ \hfill
 \downbracketend{#1}{#2}$}
 \def\downbracketend#1#2{\vrule depth #2 width #1\relax}
-
 
 \def\underbracket{%
   \@ifnextchar[{\@underbracket}{\@underbracket [\@bracketheight]}%
@@ -666,11 +679,11 @@ I forgot where I found these macros, but I claim **no credit** for them. They we
 
 They function like the `\underbrace` and `\overbrace` macros, except they take in an optional argument for the width of the bracket. I prefer using `[0.5pt]` for my brackets.
 
-## Mathematical Operators ##
+## Mathematical Operators
 
 I prefer defining macros that specify the notation for mathematical operators. That is to say, I prefer writing `$\aut{X}$` or something like that, then change one line of code to change the notation throughout the paper.
 
-```
+```latex
 \newcommand{\re}{\mathop{\mathrm{Re}}\nolimits}
 \newcommand{\im}{\mathop{\mathrm{Im}}\nolimits}
 \newcommand{\coker}{\mathop{\mathrm{Coker}}\nolimits}
@@ -691,15 +704,14 @@ I prefer defining macros that specify the notation for mathematical operators. T
 \def\weak={\approx} % weak equality when working in classical gauge theory
 \def\PB(#1,#2){\left\{#1,#2\right\}} % the Poisson bracket for field theory and mechanics
 
-
-
 % Notation used for algebraic topology
 \let\homotopic\sim
 ```
-### Set Theory Notation ###
+
+### Set Theory Notation
 Here's the set theory notation I use:
 
-```
+```latex
 %% Frequently used set theory notation
 \let\logic\texttt
 \newcommand\powerset[1]{\mathcal{P}(#1)}
@@ -725,10 +737,12 @@ Here's the set theory notation I use:
 \let\oldemptyset\emptyset
 \let\varemptyset\varnothing
 ```
-### Abstract Algebra Notation ###
+
+### Abstract Algebra Notation
+
 This includes category theory, etc.
 
-```
+```latex
 \newcommand{\tr}{\mathop{\mathrm{Tr}}\nolimits}
 \newcommand{\aut}{\mathop{\mathrm{Aut}}\nolimits}
 \renewcommand{\ker}{\mathop{\mathrm{Ker}}\nolimits}
@@ -773,29 +787,42 @@ This includes category theory, etc.
 \newcommand\Antisymmetric{{\textstyle\bigwedge\nolimits}}
 ```
 
-### Remarks ###
+### Remarks
+
 The `\ClassicalGroup` macro is used to write the classical Lie groups using a particular font. This way, when working with finite groups, we can tell the difference between the Dihedral group and the `D_{n}` family of simple Lie groups.
 
 I am "on the fence" about the empty set notation. There are two versions of it, and I cannot decide which is preferable --- the one that is standard in LaTeX, the other which is `\varnothing` in the AMS-symb package.
 
 The `\Antisymmetric` macro was written because I must confess to not being fond of using `\Lambda` but I would prefer to use something bigger than `\wedge`. The text style of `\bigwedge` seemed ideal, so I just defined a new macro to make it so.
 
-### Clifford Algebra Notation ###
+### Clifford Algebra Notation
 
 Being fond of Lawson and Michelsohn's _Spin Geometry_, I adopted their notation:
-```
+
+```latex
 \def\Cliff{\mathrm{C}\ell}  % for real clifford algebras
 \def\CCliff{\CC\ell}        % for complex clifford algebras
 \DeclareOperator{\Spin}{Spin} % spin groups
 \DeclareOperator{\Pin}{Pin}   % pin groups
 ```
+
 Perhaps also some notation for Dirac operators?
 
-# Homework Macros #
+### Wreath Product
+
+So, this is a bit "lispy". The wreath product is either restricted or unrestricted, and either regular or not. I'm still monkeying around with some good notation. But here's a first shot at the notation macros:
+
+```latex
+\def\restrictedWreathProduct[#1]#2#3{#2\wr_{#1}#3}
+\def\unrestrictedWreathProduct#1#2{#1\wr#2}
+\def\wreathProduct{\@ifnextchar[\restrictedWreathProduct\unrestrictedWreathProduct}
+```
+
+# Homework Macros
 
 Here are my macros I use (typically) when doing homework.
 
-```
+```latex
 \documentclass{article}
 \usepackage[top=6pc,textwidth=32pc,inner=6pc,%
 marginparwidth=9.5pc,marginparsep=1cm]{geometry}
@@ -816,8 +843,6 @@ marginparwidth=9.5pc,marginparsep=1cm]{geometry}
 \numberwithin{equation}{exercise}
 \let\Bbb\mathbb
 \let\frak\mathfrak
-
-
 
 \usepackage{fancyhdr}
 \pagestyle{fancy}
@@ -853,16 +878,15 @@ direct sum of irreducible representations.
 is our representation morphism and... % rest not shown
 
 \end{document}
-
 ```
 
-# Deprecated Macros #
+# Deprecated Macros
 
 Just in case someone is using these macros.
 
 **TODO** It is important to write my own theorem macros because `amsthm.sty` is incompatible with too many things. Here is a preliminary version:
 
-```
+```latex
 \makeatletter
 \newcounter{defn}
 \setcounter{defn}{0}
@@ -899,7 +923,7 @@ Just in case someone is using these macros.
 \makeatother
 ```
 
-## Structured Proofs ##
+## Structured Proofs
 
 Lamport's "[How to Write a Proof](.md)" article outlines some notion of a "structured proof." Sadly, his macros are rather dated. Moreover, one cannot use a simple list!
 
@@ -907,16 +931,14 @@ What we have here is the collection of macros that uses a _stack_ to keep track 
 
 Moreover, the macros are fairly robust...they work with `amsthm`, and every other macro defined on this webpage, at least.
 
-```
+```latex
 \makeatletter
-
 
 \newcounter{pfLevel}
 \newcounter{pfStep}[pfLevel]
 
 \renewcommand\thepfLevel{$\langle$\arabic{pfLevel}$\rangle$}
 \renewcommand\thepfStep{\thepfLevel\arabic{pfStep}}
-
 
 \def\@pf@emptystack{:}
 \let\@pf@stack=\@pf@emptystack
@@ -946,8 +968,6 @@ Moreover, the macros are fairly robust...they work with `amsthm`, and every othe
   \ifnum\value{pfLevel}=0\medbreak%\parindent=\oldparindent
   \fi}
 
-
-
 \def\step{\nobreak\vskip0pt\nobreak\refstepcounter{pfStep}\thepfStep.\enspace}
 \def\assume{\nobreak\vskip0pt\nobreak\phantomsection\textsc{Assume:}\enspace}
 \def\prove{\nobreak\vskip0pt\nobreak\phantomsection\textsc{Prove:}\enspace}
@@ -964,7 +984,7 @@ Moreover, the macros are fairly robust...they work with `amsthm`, and every othe
 
 How do we use these particular macros? Well, here's some example code:
 
-```
+```latex
 \begin{prop}\label{prop:exDemonstrating a structured proof}
   There does not exist $r$ in $\QQ$ such that $r^{2}=2$.
 \end{prop}
